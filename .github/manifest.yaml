@@ -59,7 +59,7 @@ ci:
   state:
     dev:
       sha: 8ee899633ca22d499091d6025586a082fc55c473
-      version: v1.1.5-rc.0
+      version: v1.1.4-rc.0
       committed_at: "2026-12-01T07:18:53Z"
       committed_by: joshua-temple
       deploys:
