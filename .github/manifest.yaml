@@ -58,9 +58,9 @@ ci:
       actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
   state:
     dev:
-      sha: bd3b92770c75b6b2751eb51896378daf41758a03
-      version: v1.0.2-rc.1
-      committed_at: "2026-12-02T08:17:01Z"
+      sha: 29f81f410e1ee483a7339bc85b984bf9864599a0
+      version: v1.0.2-rc.2
+      committed_at: "2026-12-02T09:18:48Z"
       committed_by: joshua-temple
       deploys:
         app:
