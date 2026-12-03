@@ -25,9 +25,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@48a27bb57b6efe39d06e3ce3fec92f9e09a2d97d # v1.1.4-rc.1
+        uses: stablekernel/cascade/.github/actions/setup-cli@d0d4b8e598dd5f8bf32d68e648217d9b52aae9eb # v1.1.4-rc.2
         with:
-          version: v1.1.4-rc.1
+          version: v1.1.4-rc.2
           token: ${{ github.token }}
       - name: Validate Manifest
         run: |
