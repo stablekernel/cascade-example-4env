@@ -1,111 +1,58 @@
 ci:
-  config:
-    schema_version: 1
-    trunk_branch: main
-    triggers:
-      - src/**
-    environments:
-      - dev
-      - test
-      - staging
-      - prod
-    cli_version: v1.1.4-rc.4
-    cli_version_sha: a3baba19e97a9ab0edcf598f2616bf0a8a6bcba0
-    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-    manifest_file: .github/manifest.yaml
-    manifest_key: ci
-    builds:
-      - name: app
-        workflow: .github/workflows/build-app.yaml
-        triggers: []
-        retries: 2
-        inputs:
-          release_channel: hotfix-fleet-probe
-      - name: docs
-        workflow: .github/workflows/build-docs.yaml
-        triggers: []
-        optional_depends_on:
-          - app
-    deploys:
-      - name: app
-        workflow: .github/workflows/deploy-app.yaml
-        triggers: []
-        supports_dry_run: true
-        rollout:
-          max_parallel: 2
-          fail_fast: false
-    extra_triggers:
-      schedule:
-        - cron: 0 7 * * *
-      repository_dispatch:
-        types:
-          - cascade-revalidate
-      workflow_run:
-        workflows:
-          - build-app
-        types:
-          - completed
-    validate_check:
-      enabled: true
-    merge_queue:
-      enabled: true
-    drift_check:
-      enabled: true
-      comment: true
-    pin_mode: sha
-    action_pins:
-      actions/checkout: df4cb1c069e1874edd31b4311f1884172cec0e10
-      actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
-  state:
-    dev:
-      sha: 8989421c0c12f01ebf090fca947f75d8b20ba2ee
-      version: v1.1.4-rc.4
-      committed_at: "2026-12-05T07:39:28Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: 8989421c0c12f01ebf090fca947f75d8b20ba2ee
-          deployed_at: "2026-12-05T07:39:28Z"
-          deployed_by: joshua-temple
-    prod: {}
-    staging:
-      sha: f0eafb4859a9ecd6814856d5c852ec1fb65b541f
-      version: v1.1.4-rc.4.hotfix.2
-      committed_at: "2026-12-05T07:29:28Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
-          version: v1.1.4-rc.4
-          deployed_at: "2026-12-05T07:23:47Z"
-          deployed_by: joshua-temple
-      ref: env/staging
-      base_sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
-      patches:
-        - 9f9ebb9b74e2fdd51ddee9963374f2993a1ecd75
-        - 0b3555cdc7ab8bbc24dde88cee06f09814bf62bf
-      previous:
-        - sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
-          version: v1.1.4-rc.4
-          committed_at: "2026-12-05T07:23:47Z"
-          committed_by: joshua-temple
-    test:
-      sha: 71d1085ee4ceef5e30f3bd347ce3a521b1e218e5
-      version: v1.1.4-rc.4
-      committed_at: "2026-12-05T07:36:56Z"
-      committed_by: joshua-temple
-      deploys:
-        app:
-          sha: 71d1085ee4ceef5e30f3bd347ce3a521b1e218e5
-          version: v1.1.4-rc.4
-          deployed_at: "2026-12-05T07:36:56Z"
-          deployed_by: joshua-temple
-      previous:
-        - sha: 0bded245f0fef3ef697052a61c7c1a35c819ceb9
-          version: v1.1.4-rc.4.hotfix.1
-          committed_at: "2026-12-05T07:28:55Z"
-          committed_by: joshua-temple
-        - sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
-          version: v1.1.4-rc.4
-          committed_at: "2026-12-05T07:22:34Z"
-          committed_by: joshua-temple
+    config:
+        schema_version: 1
+        trunk_branch: main
+        triggers:
+            - src/**
+        environments:
+            - dev
+            - test
+            - staging
+            - prod
+        cli_version: v1.1.4-rc.4
+        cli_version_sha: a3baba19e97a9ab0edcf598f2616bf0a8a6bcba0
+        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+        manifest_file: .github/manifest.yaml
+        manifest_key: ci
+        builds:
+            - name: app
+              workflow: .github/workflows/build-app.yaml
+              triggers: []
+              retries: 2
+              inputs:
+                release_channel: hotfix-fleet-probe
+            - name: docs
+              workflow: .github/workflows/build-docs.yaml
+              triggers: []
+              optional_depends_on:
+                - app
+        deploys:
+            - name: app
+              workflow: .github/workflows/deploy-app.yaml
+              triggers: []
+              supports_dry_run: true
+              rollout:
+                max_parallel: 2
+                fail_fast: false
+        extra_triggers:
+            schedule:
+                - cron: 0 7 * * *
+            repository_dispatch:
+                types:
+                    - cascade-revalidate
+            workflow_run:
+                workflows:
+                    - build-app
+                types:
+                    - completed
+        validate_check:
+            enabled: true
+        merge_queue:
+            enabled: true
+        drift_check:
+            enabled: true
+            comment: true
+        pin_mode: sha
+        action_pins:
+            actions/checkout: df4cb1c069e1874edd31b4311f1884172cec0e10
+            actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
