@@ -69,9 +69,9 @@ ci:
                     deployed_by: joshua-temple
         prod: {}
         staging:
-            sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
-            version: v1.0.0-rc.0
-            committed_at: "2026-12-05T07:23:47Z"
+            sha: f0eafb4859a9ecd6814856d5c852ec1fb65b541f
+            version: v1.0.0-rc.0.hotfix.2
+            committed_at: "2026-12-05T07:29:28Z"
             committed_by: joshua-temple
             deploys:
                 app:
@@ -79,6 +79,16 @@ ci:
                     version: v1.0.0-rc.0
                     deployed_at: "2026-12-05T07:23:47Z"
                     deployed_by: joshua-temple
+            ref: env/staging
+            base_sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
+            patches:
+                - 9f9ebb9b74e2fdd51ddee9963374f2993a1ecd75
+                - 0b3555cdc7ab8bbc24dde88cee06f09814bf62bf
+            previous:
+                - sha: 3a4ffe0e6f5ebe022c16b9c37356375dc02e0bc1
+                  version: v1.0.0-rc.0
+                  committed_at: "2026-12-05T07:23:47Z"
+                  committed_by: joshua-temple
         test:
             sha: 0bded245f0fef3ef697052a61c7c1a35c819ceb9
             version: v1.0.0-rc.0.hotfix.1
