@@ -58,14 +58,14 @@ ci:
       actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
   state:
     dev:
-      sha: 6b5d189b7000fd84bbc96e6d5404bac9e0aa78dc
-      version: v1.0.1-rc.0
-      committed_at: "2026-12-06T07:52:10Z"
+      sha: 147573fa65669a6645c23e07eef8f74f2a9f7f97
+      version: v1.0.1-rc.1
+      committed_at: "2026-12-06T07:53:01Z"
       committed_by: joshua-temple
       deploys:
         app:
-          sha: 1b5086409cbecb021f3599a26f42996c76ff8566
-          deployed_at: "2026-12-06T07:47:28Z"
+          sha: 147573fa65669a6645c23e07eef8f74f2a9f7f97
+          deployed_at: "2026-12-06T07:53:01Z"
           deployed_by: joshua-temple
     prod: {}
     staging:
