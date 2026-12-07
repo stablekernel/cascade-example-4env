@@ -68,7 +68,17 @@ ci:
                     deployed_at: "2026-12-07T07:48:50Z"
                     deployed_by: joshua-temple
         prod: {}
-        staging: {}
+        staging:
+            sha: 743c4561d9d8bbb974fd10f23884da8f3f08ebac
+            version: v1.0.0-rc.0
+            committed_at: "2026-12-07T07:51:02Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: 743c4561d9d8bbb974fd10f23884da8f3f08ebac
+                    version: v1.0.0-rc.0
+                    deployed_at: "2026-12-07T07:51:02Z"
+                    deployed_by: joshua-temple
         test:
             sha: 743c4561d9d8bbb974fd10f23884da8f3f08ebac
             version: v1.0.0-rc.0
