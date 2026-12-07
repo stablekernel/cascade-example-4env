@@ -9,8 +9,8 @@ ci:
       - test
       - staging
       - prod
-    cli_version: v1.1.4-rc.5
-    cli_version_sha: 3eeb063b3f39511635b6513a6ec19e6f2e81c5c4
+    cli_version: v1.1.4-rc.6
+    cli_version_sha: f2c666057ffa1a1eaa675db8317da8d029209e6a
     state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
     manifest_file: .github/manifest.yaml
     manifest_key: ci
@@ -59,7 +59,7 @@ ci:
   state:
     dev:
       sha: a8e95460083c13f14f90c9a532c508da2901063d
-      version: v1.0.3-rc.1
+      version: v1.1.4-rc.6
       committed_at: "2026-12-06T09:20:06Z"
       committed_by: joshua-temple
       deploys:
@@ -70,13 +70,13 @@ ci:
     prod: {}
     staging:
       sha: f5f809f1ae70f7f02248b16161a80d23a66634c8
-      version: v1.0.0-rc.0.hotfix.2
+      version: v1.1.4-rc.6.hotfix.2
       committed_at: "2026-12-06T07:55:18Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: 1b5086409cbecb021f3599a26f42996c76ff8566
-          version: v1.0.0-rc.0
+          version: v1.1.4-rc.6
           deployed_at: "2026-12-06T07:49:43Z"
           deployed_by: joshua-temple
       ref: env/staging
@@ -86,30 +86,30 @@ ci:
         - 147573fa65669a6645c23e07eef8f74f2a9f7f97
       previous:
         - sha: 1b5086409cbecb021f3599a26f42996c76ff8566
-          version: v1.0.0-rc.0
+          version: v1.1.4-rc.6
           committed_at: "2026-12-06T07:49:43Z"
           committed_by: joshua-temple
     test:
       sha: 0a5dac317b50860ee14c590cd0d4abe6d9dd8159
-      version: v1.0.2-rc.4
+      version: v1.1.4-rc.6
       committed_at: "2026-12-06T09:17:31Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: 0a5dac317b50860ee14c590cd0d4abe6d9dd8159
-          version: v1.0.2-rc.4
+          version: v1.1.4-rc.6
           deployed_at: "2026-12-06T09:17:31Z"
           deployed_by: joshua-temple
       previous:
         - sha: a1e0bea311874783e18016a118bacebd3708b46d
-          version: v1.0.1-rc.4
+          version: v1.1.4-rc.6
           committed_at: "2026-12-06T08:04:43Z"
           committed_by: joshua-temple
         - sha: a6cebeab2b9756369e1c7dbaa897c91c26c91bb0
-          version: v1.0.0-rc.0.hotfix.1
+          version: v1.1.4-rc.6.hotfix.1
           committed_at: "2026-12-06T07:54:47Z"
           committed_by: joshua-temple
         - sha: 1b5086409cbecb021f3599a26f42996c76ff8566
-          version: v1.0.0-rc.0
+          version: v1.1.4-rc.6
           committed_at: "2026-12-06T07:48:32Z"
           committed_by: joshua-temple
