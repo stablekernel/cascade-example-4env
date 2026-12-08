@@ -1,112 +1,112 @@
 ci:
-    config:
-        schema_version: 1
-        trunk_branch: main
-        triggers:
-            - src/**
-        environments:
-            - dev
-            - test
-            - staging
-            - prod
-        cli_version: v1.2.0-rc.0
-        cli_version_sha: fc3ae50bd9731f044b26b473afbb07d8c78b3668
-        state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
-        manifest_file: .github/manifest.yaml
-        manifest_key: ci
-        builds:
-            - name: app
-              workflow: .github/workflows/build-app.yaml
-              triggers: []
-              retries: 2
-              inputs:
-                release_channel: hotfix-fleet-probe
-            - name: docs
-              workflow: .github/workflows/build-docs.yaml
-              triggers: []
-              optional_depends_on:
-                - app
-        deploys:
-            - name: app
-              workflow: .github/workflows/deploy-app.yaml
-              triggers: []
-              supports_dry_run: true
-              rollout:
-                max_parallel: 2
-                fail_fast: false
-        extra_triggers:
-            schedule:
-                - cron: 0 7 * * *
-            repository_dispatch:
-                types:
-                    - cascade-revalidate
-            workflow_run:
-                workflows:
-                    - build-app
-                types:
-                    - completed
-        validate_check:
-            enabled: true
-        merge_queue:
-            enabled: true
-        drift_check:
-            enabled: true
-            comment: true
-        pin_mode: sha
-        action_pins:
-            actions/checkout: df4cb1c069e1874edd31b4311f1884172cec0e10
-            actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
-    state:
-        dev:
-            sha: f9aa05489dada098d2c221a6d5c3045a2eee9e57
-            version: v1.0.1-rc.0
-            committed_at: "2026-12-08T07:20:10Z"
-            committed_by: joshua-temple
-            deploys:
-                app:
-                    sha: f9aa05489dada098d2c221a6d5c3045a2eee9e57
-                    deployed_at: "2026-12-08T07:20:10Z"
-                    deployed_by: joshua-temple
-        prod: {}
-        staging:
-            sha: 5be2ac0d19682b93cc8b9d99d613c3c1ccaaa876
-            version: v1.0.0-rc.0.hotfix.2
-            committed_at: "2026-12-08T07:21:58Z"
-            committed_by: joshua-temple
-            deploys:
-                app:
-                    sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-                    version: v1.0.0-rc.0
-                    deployed_at: "2026-12-08T07:17:12Z"
-                    deployed_by: joshua-temple
-            ref: env/staging
-            base_sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-            patches:
-                - bf1759d203359c1e422cde9be51b190b7f0ac59d
-                - f9aa05489dada098d2c221a6d5c3045a2eee9e57
-            previous:
-                - sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-                  version: v1.0.0-rc.0
-                  committed_at: "2026-12-08T07:17:12Z"
-                  committed_by: joshua-temple
-        test:
-            sha: b463c47e07f5d7ac91f98c47497b6debc1e54c99
-            version: v1.0.0-rc.0.hotfix.1
-            committed_at: "2026-12-08T07:21:24Z"
-            committed_by: joshua-temple
-            deploys:
-                app:
-                    sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-                    version: v1.0.0-rc.0
-                    deployed_at: "2026-12-08T07:16:01Z"
-                    deployed_by: joshua-temple
-            ref: env/test
-            base_sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-            patches:
-                - bf1759d203359c1e422cde9be51b190b7f0ac59d
-                - f9aa05489dada098d2c221a6d5c3045a2eee9e57
-            previous:
-                - sha: f2a21122bea7c094970cafd17ed94c3c62d36287
-                  version: v1.0.0-rc.0
-                  committed_at: "2026-12-08T07:16:01Z"
-                  committed_by: joshua-temple
+  config:
+    schema_version: 1
+    trunk_branch: main
+    triggers:
+      - src/**
+    environments:
+      - dev
+      - test
+      - staging
+      - prod
+    cli_version: v1.2.0-rc.0
+    cli_version_sha: fc3ae50bd9731f044b26b473afbb07d8c78b3668
+    state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
+    manifest_file: .github/manifest.yaml
+    manifest_key: ci
+    builds:
+      - name: app
+        workflow: .github/workflows/build-app.yaml
+        triggers: []
+        retries: 2
+        inputs:
+          release_channel: hotfix-fleet-probe
+      - name: docs
+        workflow: .github/workflows/build-docs.yaml
+        triggers: []
+        optional_depends_on:
+          - app
+    deploys:
+      - name: app
+        workflow: .github/workflows/deploy-app.yaml
+        triggers: []
+        supports_dry_run: true
+        rollout:
+          max_parallel: 2
+          fail_fast: false
+    extra_triggers:
+      schedule:
+        - cron: 0 7 * * *
+      repository_dispatch:
+        types:
+          - cascade-revalidate
+      workflow_run:
+        workflows:
+          - build-app
+        types:
+          - completed
+    validate_check:
+      enabled: true
+    merge_queue:
+      enabled: true
+    drift_check:
+      enabled: true
+      comment: true
+    pin_mode: sha
+    action_pins:
+      actions/checkout: df4cb1c069e1874edd31b4311f1884172cec0e10
+      actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
+  state:
+    dev:
+      sha: e9346462260b63534d4d1cfc2782b565c2dcd3da
+      version: v1.0.1-rc.1
+      committed_at: "2026-12-08T07:25:52Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: e9346462260b63534d4d1cfc2782b565c2dcd3da
+          deployed_at: "2026-12-08T07:25:52Z"
+          deployed_by: joshua-temple
+    prod: {}
+    staging:
+      sha: 5be2ac0d19682b93cc8b9d99d613c3c1ccaaa876
+      version: v1.0.0-rc.0.hotfix.2
+      committed_at: "2026-12-08T07:21:58Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+          version: v1.0.0-rc.0
+          deployed_at: "2026-12-08T07:17:12Z"
+          deployed_by: joshua-temple
+      ref: env/staging
+      base_sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+      patches:
+        - bf1759d203359c1e422cde9be51b190b7f0ac59d
+        - f9aa05489dada098d2c221a6d5c3045a2eee9e57
+      previous:
+        - sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+          version: v1.0.0-rc.0
+          committed_at: "2026-12-08T07:17:12Z"
+          committed_by: joshua-temple
+    test:
+      sha: b463c47e07f5d7ac91f98c47497b6debc1e54c99
+      version: v1.0.0-rc.0.hotfix.1
+      committed_at: "2026-12-08T07:21:24Z"
+      committed_by: joshua-temple
+      deploys:
+        app:
+          sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+          version: v1.0.0-rc.0
+          deployed_at: "2026-12-08T07:16:01Z"
+          deployed_by: joshua-temple
+      ref: env/test
+      base_sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+      patches:
+        - bf1759d203359c1e422cde9be51b190b7f0ac59d
+        - f9aa05489dada098d2c221a6d5c3045a2eee9e57
+      previous:
+        - sha: f2a21122bea7c094970cafd17ed94c3c62d36287
+          version: v1.0.0-rc.0
+          committed_at: "2026-12-08T07:16:01Z"
+          committed_by: joshua-temple
