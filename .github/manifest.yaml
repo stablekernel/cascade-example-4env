@@ -68,19 +68,21 @@ ci:
                     deployed_at: "2026-12-08T17:05:37Z"
                     deployed_by: joshua-temple
         prod:
-            sha: 271e1966b1929abe159ca3efb1719f55970bac93
-            version: v1.3.1
-            committed_at: "2026-12-08T17:07:33Z"
+            sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
+            version: v1.4.0
+            committed_at: "2026-12-08T17:10:04Z"
             committed_by: joshua-temple
             deploys:
                 app:
-                    sha: 271e1966b1929abe159ca3efb1719f55970bac93
-                    version: v1.3.1
-                    deployed_at: "2026-12-08T17:07:33Z"
+                    sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
+                    version: v1.4.0
+                    deployed_at: "2026-12-08T17:10:04Z"
                     deployed_by: joshua-temple
-            ref: rollback/prod
-            base_sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
             previous:
+                - sha: 271e1966b1929abe159ca3efb1719f55970bac93
+                  version: v1.3.1
+                  committed_at: "2026-12-08T17:07:33Z"
+                  committed_by: joshua-temple
                 - sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
                   version: v1.4.0
                   committed_at: "2026-12-08T17:06:35Z"
@@ -92,7 +94,7 @@ ci:
         release:
             sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
             version: v1.4.0
-            committed_at: "2026-12-08T17:06:35Z"
+            committed_at: "2026-12-08T17:10:04Z"
             committed_by: joshua-temple
             previous:
                 - sha: 271e1966b1929abe159ca3efb1719f55970bac93
@@ -102,13 +104,13 @@ ci:
         staging:
             sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
             version: v1.4.0-rc.0
-            committed_at: "2026-12-08T17:06:35Z"
+            committed_at: "2026-12-08T17:10:04Z"
             committed_by: joshua-temple
             deploys:
                 app:
                     sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
                     version: v1.4.0-rc.0
-                    deployed_at: "2026-12-08T17:06:35Z"
+                    deployed_at: "2026-12-08T17:10:04Z"
                     deployed_by: joshua-temple
             previous:
                 - sha: 271e1966b1929abe159ca3efb1719f55970bac93
@@ -134,13 +136,13 @@ ci:
         test:
             sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
             version: v1.4.0-rc.0
-            committed_at: "2026-12-08T17:06:35Z"
+            committed_at: "2026-12-08T17:10:04Z"
             committed_by: joshua-temple
             deploys:
                 app:
                     sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
                     version: v1.4.0-rc.0
-                    deployed_at: "2026-12-08T17:06:35Z"
+                    deployed_at: "2026-12-08T17:10:04Z"
                     deployed_by: joshua-temple
             previous:
                 - sha: 271e1966b1929abe159ca3efb1719f55970bac93
@@ -174,5 +176,5 @@ ci:
     latest_release:
         version: v1.4.0
         sha: 8532ae8419f85f3f35ab48240baea3d1610d7b44
-        released_on: "2026-12-08T17:06:35Z"
+        released_on: "2026-12-08T17:10:04Z"
         released_by: joshua-temple
