@@ -885,9 +885,34 @@ jobs:
             # hotfix build-input threading alone leaves build-app's required
             # environment/release_channel unsatisfied on this run, which fails
             # both the gh run watch above and this grep.
-            finalize_log="$(gh run view "${finalize_run_id}" --log 2>/dev/null || true)"
-            printf '%s' "${finalize_log}" \
-              | grep -qF "hotfix-probe environment=${e} release_channel=hotfix-fleet-probe" \
+            # Read each job's log through the jobs API, not `gh run view
+            # --log`. Since the hotfix build became a reusable-workflow call
+            # (cascade #688), its job is "Build app / run", and the runner's
+            # `gh run view --log` returns no log for a job named that way, so
+            # the grep failed every night from 12-01 while the marker was in
+            # the log. The jobs API returns every job's log whatever its name.
+            # curl, not `gh api`, because newer gh refuses to print a log that
+            # carries terminal escape sequences. A job's log can lag the run's
+            # completion, so poll for up to three minutes.
+            marker="hotfix-probe environment=${e} release_channel=hotfix-fleet-probe"
+            marker_found=""
+            for _ in $(seq 1 6); do
+              for job_id in $(gh api --paginate \
+                  "repos/${GITHUB_REPOSITORY}/actions/runs/${finalize_run_id}/jobs?per_page=100" \
+                  --jq '.jobs[].id' 2>/dev/null || true); do
+                if curl -fsSL \
+                    -H "Authorization: Bearer ${GH_TOKEN}" \
+                    -H "Accept: application/vnd.github+json" \
+                    "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/jobs/${job_id}/logs" 2>/dev/null \
+                    | grep -qF "${marker}"; then
+                  marker_found="${job_id}"
+                  break
+                fi
+              done
+              [ -n "${marker_found}" ] && break
+              sleep 30
+            done
+            [ -n "${marker_found}" ] \
               || { echo "::error::env/${e} hotfix build job did not log the probe marker with environment=${e} and release_channel=hotfix-fleet-probe"; exit 1; }
             echo "  ok: env/${e} hotfix build callback received environment=${e} and release_channel=hotfix-fleet-probe"
             echo "finalize_${e}_run_id=${finalize_run_id}" >> "${GITHUB_OUTPUT}"
