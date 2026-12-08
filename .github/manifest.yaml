@@ -59,7 +59,7 @@ ci:
   state:
     dev:
       sha: 46c775fd02e6dea6d335c8f40ddb8a113d23bb9d
-      version: v1.0.2-rc.1
+      version: v1.2.0-rc.1
       committed_at: "2026-12-08T20:07:57Z"
       committed_by: joshua-temple
       deploys:
@@ -70,28 +70,28 @@ ci:
     prod: {}
     staging:
       sha: 2a517985bc221468f98a7db49ad62c2d880b1e53
-      version: v1.0.0-rc.0
+      version: v1.2.0-rc.1
       committed_at: "2026-12-08T19:55:05Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: 2a517985bc221468f98a7db49ad62c2d880b1e53
-          version: v1.0.0-rc.0
+          version: v1.2.0-rc.1
           deployed_at: "2026-12-08T19:55:05Z"
           deployed_by: joshua-temple
     test:
       sha: ccb5eebbd351e0e26f16606cd2d12cac26f1471b
-      version: v1.0.1-rc.2
+      version: v1.2.0-rc.1
       committed_at: "2026-12-08T20:04:13Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: ccb5eebbd351e0e26f16606cd2d12cac26f1471b
-          version: v1.0.1-rc.2
+          version: v1.2.0-rc.1
           deployed_at: "2026-12-08T20:04:13Z"
           deployed_by: joshua-temple
       previous:
         - sha: 2a517985bc221468f98a7db49ad62c2d880b1e53
-          version: v1.0.0-rc.0
+          version: v1.2.0-rc.1
           committed_at: "2026-12-08T19:53:52Z"
           committed_by: joshua-temple
