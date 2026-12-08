@@ -27,10 +27,27 @@ jobs:
           sleep 2
       # Fleet probe for the hotfix build callback contract: the merged-hotfix
       # build job must receive both the resolved target environment and the
-      # manifest's operator-declared release_channel literal. The scenario
-      # suite greps the running job's log for the RESOLVED marker line, which
-      # cannot appear in this source file (the placeholders below are unrendered
-      # here) and is never command-echoed (no set -x in this step).
+      # manifest's operator-declared release_channel literal. The job records
+      # the inputs it actually received in a build-inputs-<environment>
+      # artifact, and the scenario suite downloads that artifact from the
+      # finalize run and checks both values. An artifact belongs to the run,
+      # not to a job, so the check does not depend on the job's name (a
+      # reusable-workflow call names it "Build app / run") or on how GitHub
+      # serves job logs. The echo stays for anyone reading the log.
       - name: Hotfix build input probe
+        env:
+          PROBE_ENVIRONMENT: ${{ inputs.environment }}
+          PROBE_RELEASE_CHANNEL: ${{ inputs.release_channel }}
         run: |
-          echo "hotfix-probe environment=${{ inputs.environment }} release_channel=${{ inputs.release_channel }}"
+          echo "hotfix-probe environment=${PROBE_ENVIRONMENT} release_channel=${PROBE_RELEASE_CHANNEL}"
+          mkdir -p "${RUNNER_TEMP}/build-inputs"
+          jq -n --arg environment "${PROBE_ENVIRONMENT}" --arg release_channel "${PROBE_RELEASE_CHANNEL}" \
+            '{environment: $environment, release_channel: $release_channel}' \
+            > "${RUNNER_TEMP}/build-inputs/build-inputs.json"
+      - name: Upload build inputs
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: build-inputs-${{ inputs.environment }}
+          path: ${{ runner.temp }}/build-inputs/build-inputs.json
+          retention-days: 1
+          overwrite: true

@@ -885,35 +885,30 @@ jobs:
             # hotfix build-input threading alone leaves build-app's required
             # environment/release_channel unsatisfied on this run, which fails
             # both the gh run watch above and this grep.
-            # Read each job's log through the jobs API, not `gh run view
-            # --log`. Since the hotfix build became a reusable-workflow call
-            # (cascade #688), its job is "Build app / run", and the runner's
-            # `gh run view --log` returns no log for a job named that way, so
-            # the grep failed every night from 12-01 while the marker was in
-            # the log. The jobs API returns every job's log whatever its name.
-            # curl, not `gh api`, because newer gh refuses to print a log that
-            # carries terminal escape sequences. A job's log can lag the run's
-            # completion, so poll for up to three minutes.
-            marker="hotfix-probe environment=${e} release_channel=hotfix-fleet-probe"
-            marker_found=""
+            # build-app records the inputs it received in a
+            # build-inputs-<environment> artifact on this run, and the check
+            # reads that artifact instead of any log. Since cascade #688 the
+            # hotfix build is a reusable-workflow call named "Build app / run",
+            # and on the runner `gh run view --log` returned no log for it, so
+            # the original grep failed every night from 12-01 while the inputs
+            # were right. Reading each job's log through the jobs API fixed
+            # that, but still depended on log text; an artifact belongs to the
+            # run, so job names and log formatting stop mattering. Retry
+            # briefly in case the artifact lags the run's completion.
+            probe_dir="${RUNNER_TEMP}/build-inputs-${e}-${finalize_run_id}"
+            probe_file="${probe_dir}/build-inputs.json"
             for _ in $(seq 1 6); do
-              for job_id in $(gh api --paginate \
-                  "repos/${GITHUB_REPOSITORY}/actions/runs/${finalize_run_id}/jobs?per_page=100" \
-                  --jq '.jobs[].id' 2>/dev/null || true); do
-                if curl -fsSL \
-                    -H "Authorization: Bearer ${GH_TOKEN}" \
-                    -H "Accept: application/vnd.github+json" \
-                    "${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/jobs/${job_id}/logs" 2>/dev/null \
-                    | grep -qF "${marker}"; then
-                  marker_found="${job_id}"
-                  break
-                fi
-              done
-              [ -n "${marker_found}" ] && break
-              sleep 30
+              rm -rf "${probe_dir}"
+              gh run download "${finalize_run_id}" --name "build-inputs-${e}" --dir "${probe_dir}" 2>/dev/null \
+                && [ -f "${probe_file}" ] && break
+              sleep 20
             done
-            [ -n "${marker_found}" ] \
-              || { echo "::error::env/${e} hotfix build job did not log the probe marker with environment=${e} and release_channel=hotfix-fleet-probe"; exit 1; }
+            [ -f "${probe_file}" ] \
+              || { echo "::error::env/${e} finalize run ${finalize_run_id} has no build-inputs-${e} artifact; the hotfix build job did not run its input probe"; exit 1; }
+            got_env="$(jq -r '.environment' "${probe_file}")"
+            got_channel="$(jq -r '.release_channel' "${probe_file}")"
+            [ "${got_env}" = "${e}" ] && [ "${got_channel}" = "hotfix-fleet-probe" ] \
+              || { echo "::error::env/${e} hotfix build job received environment=${got_env} release_channel=${got_channel}, want environment=${e} release_channel=hotfix-fleet-probe"; exit 1; }
             echo "  ok: env/${e} hotfix build callback received environment=${e} and release_channel=hotfix-fleet-probe"
             echo "finalize_${e}_run_id=${finalize_run_id}" >> "${GITHUB_OUTPUT}"
             echo "env/${e} finalize (pull_request) run ${finalize_run_id} concluded success"
