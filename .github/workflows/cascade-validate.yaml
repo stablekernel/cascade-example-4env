@@ -2,10 +2,10 @@
 # Regenerate with: cascade generate-workflow --config .github/manifest.yaml
 #
 # Manifest-validation PR check (opt-in via validate_check.enabled).
-# Runs `cascade lint` against the manifest on pull_request and
-# fails when the configuration is invalid, so a malformed manifest cannot
-# merge. Validates cascade's own configuration only; it does not run the
-# repository's build or test suites.
+# Runs `cascade lint --check-callees` against the manifest on pull_request
+# and fails when the configuration is invalid, or when a cross-repo callback
+# workflow's inputs don't match what the generated call passes, so neither
+# can merge. It does not run the repository's build or test suites.
 
 name: Validate Manifest
 
@@ -24,11 +24,13 @@ jobs:
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@fc3ae50bd9731f044b26b473afbb07d8c78b3668 # v1.2.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@0aaf55b847997b2443a880280b88b64e89b2abba # v1.2.0-rc.1
         with:
-          version: v1.2.0-rc.0
+          version: v1.2.0-rc.1
           token: ${{ github.token }}
       - name: Validate Manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           MANIFEST_FILE=".github/manifest.yaml"
           if [[ ! -f "$MANIFEST_FILE" ]]; then
@@ -37,7 +39,7 @@ jobs:
           fi
           # lint --json reports validity in its JSON output (valid: false on
           # parse or schema errors), so gate on the parsed result.
-          RESULT=$(cascade lint --json --config "$MANIFEST_FILE")
+          RESULT=$(cascade lint --json --check-callees --config "$MANIFEST_FILE")
           echo "$RESULT"
           VALID=$(echo "$RESULT" | jq -r '.valid // false')
           if [[ "$VALID" != "true" ]]; then

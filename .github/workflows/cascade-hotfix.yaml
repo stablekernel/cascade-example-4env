@@ -81,9 +81,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@fc3ae50bd9731f044b26b473afbb07d8c78b3668 # v1.2.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@0aaf55b847997b2443a880280b88b64e89b2abba # v1.2.0-rc.1
         with:
-          version: v1.2.0-rc.0
+          version: v1.2.0-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -131,9 +131,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@fc3ae50bd9731f044b26b473afbb07d8c78b3668 # v1.2.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@0aaf55b847997b2443a880280b88b64e89b2abba # v1.2.0-rc.1
         with:
-          version: v1.2.0-rc.0
+          version: v1.2.0-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -253,9 +253,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@fc3ae50bd9731f044b26b473afbb07d8c78b3668 # v1.2.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@0aaf55b847997b2443a880280b88b64e89b2abba # v1.2.0-rc.1
         with:
-          version: v1.2.0-rc.0
+          version: v1.2.0-rc.1
           token: ${{ github.token }}
       - name: Validate manifest
         run: |
@@ -359,9 +359,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@fc3ae50bd9731f044b26b473afbb07d8c78b3668 # v1.2.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@0aaf55b847997b2443a880280b88b64e89b2abba # v1.2.0-rc.1
         with:
-          version: v1.2.0-rc.0
+          version: v1.2.0-rc.1
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
