@@ -59,7 +59,7 @@ ci:
   state:
     dev:
       sha: a4e7d77c5f3cab8d536f48546352f9941af9e720
-      version: v1.0.3-rc.1
+      version: v1.2.0-rc.0
       committed_at: "2026-12-08T09:22:10Z"
       committed_by: joshua-temple
       deploys:
@@ -70,13 +70,13 @@ ci:
     prod: {}
     staging:
       sha: 3a03de11d17535c4b1ac97bcd97978bba14726ef
-      version: v1.0.0-rc.0.hotfix.2
+      version: v1.2.0-rc.0.hotfix.2
       committed_at: "2026-12-08T07:43:18Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: a42c9b3cc148be0ac3b21a02633466745d4b22d8
-          version: v1.0.0-rc.0
+          version: v1.2.0-rc.0
           deployed_at: "2026-12-08T07:37:11Z"
           deployed_by: joshua-temple
       ref: env/staging
@@ -86,30 +86,30 @@ ci:
         - 8052ba82fe48a3c00e92e5dcbf15a124b7c9bd00
       previous:
         - sha: a42c9b3cc148be0ac3b21a02633466745d4b22d8
-          version: v1.0.0-rc.0
+          version: v1.2.0-rc.0
           committed_at: "2026-12-08T07:37:11Z"
           committed_by: joshua-temple
     test:
       sha: ef11d99685a0a474a37a7aa4903d61f974c2752a
-      version: v1.0.2-rc.4
+      version: v1.2.0-rc.0
       committed_at: "2026-12-08T09:19:24Z"
       committed_by: joshua-temple
       deploys:
         app:
           sha: ef11d99685a0a474a37a7aa4903d61f974c2752a
-          version: v1.0.2-rc.4
+          version: v1.2.0-rc.0
           deployed_at: "2026-12-08T09:19:24Z"
           deployed_by: joshua-temple
       previous:
         - sha: 5ef16a2160c3a6c538d97c1788b39ed47f7dddc2
-          version: v1.0.1-rc.4
+          version: v1.2.0-rc.0
           committed_at: "2026-12-08T07:51:35Z"
           committed_by: joshua-temple
         - sha: d571d8026b2d35c185f6d233f5d702fa01da1fbf
-          version: v1.0.0-rc.0.hotfix.1
+          version: v1.2.0-rc.0.hotfix.1
           committed_at: "2026-12-08T07:42:40Z"
           committed_by: joshua-temple
         - sha: a42c9b3cc148be0ac3b21a02633466745d4b22d8
-          version: v1.0.0-rc.0
+          version: v1.2.0-rc.0
           committed_at: "2026-12-08T07:36:10Z"
           committed_by: joshua-temple
