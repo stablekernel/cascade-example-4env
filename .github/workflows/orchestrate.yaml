@@ -321,3 +321,5 @@ jobs:
         run: |
           echo "One or more critical callbacks failed or were cancelled"
           exit 1
+
+# drift probe 2026-12-10T09:14:17WZ
