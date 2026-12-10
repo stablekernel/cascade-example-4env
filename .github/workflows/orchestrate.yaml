@@ -63,10 +63,10 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@4045febe2e4f7e2be6db54dea64b671ef2aefba4 # v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@71c6be16431a8d5fa2b2a86c9cf3316ccf0bec5a # v1.2.2-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
       - name: Run Setup
         id: setup
         env:
@@ -160,10 +160,10 @@ jobs:
             echo "_No outputs produced_" >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@4045febe2e4f7e2be6db54dea64b671ef2aefba4 # v1.2.1-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@71c6be16431a8d5fa2b2a86c9cf3316ccf0bec5a # v1.2.2-rc.0
         with:
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
-          version: v1.2.1-rc.0
+          version: v1.2.2-rc.0
       - name: Generate Changelog
         id: changelog
         env:
