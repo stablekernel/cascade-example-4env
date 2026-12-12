@@ -68,17 +68,21 @@ ci:
                     deployed_at: "2026-12-12T07:42:01Z"
                     deployed_by: joshua-temple
         prod:
-            sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
-            version: v1.1.0
-            committed_at: "2026-12-12T07:39:21Z"
+            sha: 35f5f20113d3deb9493ccdf778dac6dde0fc6d0f
+            version: v2.0.0
+            committed_at: "2026-12-12T07:46:06Z"
             committed_by: joshua-temple
             deploys:
                 app:
-                    sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
-                    version: v1.1.0
-                    deployed_at: "2026-12-12T07:39:21Z"
+                    sha: 35f5f20113d3deb9493ccdf778dac6dde0fc6d0f
+                    version: v2.0.0
+                    deployed_at: "2026-12-12T07:46:06Z"
                     deployed_by: joshua-temple
             previous:
+                - sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
+                  version: v1.1.0
+                  committed_at: "2026-12-12T07:39:21Z"
+                  committed_by: joshua-temple
                 - sha: 084d94144df5d63b39dcbe1e3234ef690a7dd4f5
                   version: v1.0.1
                   committed_at: "2026-12-12T07:36:54Z"
@@ -92,11 +96,15 @@ ci:
                   committed_at: "2026-12-12T07:32:30Z"
                   committed_by: joshua-temple
         release:
-            sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
-            version: v1.1.0
-            committed_at: "2026-12-12T07:39:21Z"
+            sha: 35f5f20113d3deb9493ccdf778dac6dde0fc6d0f
+            version: v2.0.0
+            committed_at: "2026-12-12T07:46:06Z"
             committed_by: joshua-temple
             previous:
+                - sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
+                  version: v1.1.0
+                  committed_at: "2026-12-12T07:39:21Z"
+                  committed_by: joshua-temple
                 - sha: 084d94144df5d63b39dcbe1e3234ef690a7dd4f5
                   version: v1.0.1
                   committed_at: "2026-12-12T07:32:30Z"
@@ -176,7 +184,7 @@ ci:
                   committed_at: "2026-12-12T07:23:13Z"
                   committed_by: joshua-temple
     latest_release:
-        version: v1.1.0
-        sha: c7c9bdf96bc1d0be13ce546ee339e32318f75370
-        released_on: "2026-12-12T07:39:21Z"
+        version: v2.0.0
+        sha: 35f5f20113d3deb9493ccdf778dac6dde0fc6d0f
+        released_on: "2026-12-12T07:46:06Z"
         released_by: joshua-temple
