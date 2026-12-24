@@ -9,8 +9,8 @@ ci:
       - test
       - staging
       - prod
-    cli_version: v1.3.0-rc.0
-    cli_version_sha: cca093a2a469f0e7c27f29e5ece65337784a11fd
+    cli_version: v1.3.0-dryrun.247
+    cli_version_sha: c13e99d696b119d6416be6a856a4c3a23d5b5fda
     state_token: ${{ secrets.CASCADE_STATE_TOKEN }}
     manifest_file: .github/manifest.yaml
     manifest_key: ci
@@ -59,7 +59,7 @@ ci:
   state:
     dev:
       sha: b9b0dfa81481e2e0a30a7985f546c3ddbd5262bb
-      version: v2.0.3-rc.1
+      version: v1.3.0-dryrun.247
       committed_at: "2026-12-24T09:27:35Z"
       committed_by: joshua-temple
       builds:
@@ -118,7 +118,7 @@ ci:
           committed_by: joshua-temple
     staging:
       sha: cbb0674294c6829c5034844604c527210bfcab30
-      version: v2.0.0-rc.0
+      version: v1.3.0-dryrun.247
       committed_at: "2026-12-24T07:58:32Z"
       committed_by: joshua-temple
       builds:
@@ -135,29 +135,29 @@ ci:
       deploys:
         app:
           sha: cbb0674294c6829c5034844604c527210bfcab30
-          version: v2.0.0-rc.0
+          version: v1.3.0-dryrun.247
           deployed_at: "2026-12-24T07:58:32Z"
           deployed_by: joshua-temple
       previous:
         - sha: e91f35d74dcd9355424c7b5a7fc9a7406f96118d
-          version: v1.1.0-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:53:37Z"
           committed_by: joshua-temple
         - sha: 33d18ffb138753a49437b983f6234414674cfe17
-          version: v1.0.1-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:44:21Z"
           committed_by: joshua-temple
         - sha: 02af0db542a434818d8de2bd785b4093dcb96341
-          version: v1.0.0-rc.0.hotfix.2
+          version: v1.3.0-dryrun.247.hotfix.2
           committed_at: "2026-12-24T07:40:48Z"
           committed_by: joshua-temple
         - sha: 60969a3f3fc17270b2b7641795ace07e44ec22ba
-          version: v1.0.0-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:33:34Z"
           committed_by: joshua-temple
     test:
       sha: 59afe5191416f6d4c5c764e1720936084452ca35
-      version: v2.0.2-rc.4
+      version: v1.3.0-dryrun.247
       committed_at: "2026-12-24T09:23:20Z"
       committed_by: joshua-temple
       builds:
@@ -174,32 +174,32 @@ ci:
       deploys:
         app:
           sha: 59afe5191416f6d4c5c764e1720936084452ca35
-          version: v2.0.2-rc.4
+          version: v1.3.0-dryrun.247
           deployed_at: "2026-12-24T09:23:20Z"
           deployed_by: joshua-temple
       previous:
         - sha: e063ff0aae464335179baf81580f056ff7fbd805
-          version: v2.0.1-rc.2
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T08:14:51Z"
           committed_by: joshua-temple
         - sha: cbb0674294c6829c5034844604c527210bfcab30
-          version: v2.0.0-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:58:32Z"
           committed_by: joshua-temple
         - sha: e91f35d74dcd9355424c7b5a7fc9a7406f96118d
-          version: v1.1.0-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:53:37Z"
           committed_by: joshua-temple
         - sha: 33d18ffb138753a49437b983f6234414674cfe17
-          version: v1.0.1-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:44:21Z"
           committed_by: joshua-temple
         - sha: 904e6d9ceea14eaf6620f7e99e9b2270e075aa8b
-          version: v1.0.0-rc.0.hotfix.1
+          version: v1.3.0-dryrun.247.hotfix.1
           committed_at: "2026-12-24T07:39:34Z"
           committed_by: joshua-temple
         - sha: 60969a3f3fc17270b2b7641795ace07e44ec22ba
-          version: v1.0.0-rc.0
+          version: v1.3.0-dryrun.247
           committed_at: "2026-12-24T07:32:24Z"
           committed_by: joshua-temple
   latest_release:

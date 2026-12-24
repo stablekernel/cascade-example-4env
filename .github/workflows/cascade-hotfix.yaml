@@ -81,9 +81,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@cca093a2a469f0e7c27f29e5ece65337784a11fd # v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@c13e99d696b119d6416be6a856a4c3a23d5b5fda # v1.3.0-dryrun.247
         with:
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -131,9 +131,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@cca093a2a469f0e7c27f29e5ece65337784a11fd # v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@c13e99d696b119d6416be6a856a4c3a23d5b5fda # v1.3.0-dryrun.247
         with:
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
@@ -241,9 +241,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@cca093a2a469f0e7c27f29e5ece65337784a11fd # v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@c13e99d696b119d6416be6a856a4c3a23d5b5fda # v1.3.0-dryrun.247
         with:
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
           token: ${{ github.token }}
       - name: Validate manifest
         run: |
@@ -347,9 +347,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Setup CLI
-        uses: stablekernel/cascade/.github/actions/setup-cli@cca093a2a469f0e7c27f29e5ece65337784a11fd # v1.3.0-rc.0
+        uses: stablekernel/cascade/.github/actions/setup-cli@c13e99d696b119d6416be6a856a4c3a23d5b5fda # v1.3.0-dryrun.247
         with:
-          version: v1.3.0-rc.0
+          version: v1.3.0-dryrun.247
           token: ${{ github.token }}
       - name: Fetch env branches and tags
         run: |
