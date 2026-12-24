@@ -76,16 +76,37 @@ ci:
                     deployed_by: joshua-temple
         prod: {}
         staging:
-            sha: 2e35cd96df01b36d225c82b580a6cece280c21ca
-            version: v1.0.0-rc.0
-            committed_at: "2026-12-24T16:20:15Z"
+            sha: 1ceac3860d8bfebe6f834fd41e75f80f199bb667
+            version: v1.0.0-rc.0.hotfix.2
+            committed_at: "2026-12-24T16:27:14Z"
             committed_by: joshua-temple
+            builds:
+                app:
+                    sha: 1ceac3860d8bfebe6f834fd41e75f80f199bb667
+                    successful_sha: 1ceac3860d8bfebe6f834fd41e75f80f199bb667
+                    built_at: "2026-12-24T16:27:14Z"
+                    built_by: joshua-temple
+                docs:
+                    sha: 1ceac3860d8bfebe6f834fd41e75f80f199bb667
+                    successful_sha: 1ceac3860d8bfebe6f834fd41e75f80f199bb667
+                    built_at: "2026-12-24T16:27:14Z"
+                    built_by: joshua-temple
             deploys:
                 app:
                     sha: 2e35cd96df01b36d225c82b580a6cece280c21ca
                     version: v1.0.0-rc.0
                     deployed_at: "2026-12-24T16:20:15Z"
                     deployed_by: joshua-temple
+            ref: env/staging
+            base_sha: 2e35cd96df01b36d225c82b580a6cece280c21ca
+            patches:
+                - 37c8131e28e02b5dcdbe37833904bdd70de3e3c6
+                - c37a5780d18aa3e2bd5e9b94f19324241436da05
+            previous:
+                - sha: 2e35cd96df01b36d225c82b580a6cece280c21ca
+                  version: v1.0.0-rc.0
+                  committed_at: "2026-12-24T16:20:15Z"
+                  committed_by: joshua-temple
         test:
             sha: 1fa40c0c1ca7df18a30f49da2e521bee4c1966b9
             version: v1.0.0-rc.0.hotfix.1
