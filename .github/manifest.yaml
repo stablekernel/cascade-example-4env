@@ -75,17 +75,23 @@ ci:
                     deployed_at: "2026-12-28T16:58:55Z"
                     deployed_by: joshua-temple
         prod:
-            sha: 4f9908cebcab902282335122f6cb66b34f22eeb5
-            version: v1.1.0
-            committed_at: "2026-12-28T17:00:33Z"
+            sha: b13010a3036ab1e667ae8da2cfc4b07c74664f36
+            version: v1.0.1
+            committed_at: "2026-12-28T17:02:15Z"
             committed_by: joshua-temple
             deploys:
                 app:
-                    sha: 4f9908cebcab902282335122f6cb66b34f22eeb5
-                    version: v1.1.0
-                    deployed_at: "2026-12-28T17:00:33Z"
+                    sha: b13010a3036ab1e667ae8da2cfc4b07c74664f36
+                    version: v1.0.1
+                    deployed_at: "2026-12-28T17:02:15Z"
                     deployed_by: joshua-temple
+            ref: rollback/prod
+            base_sha: 4f9908cebcab902282335122f6cb66b34f22eeb5
             previous:
+                - sha: 4f9908cebcab902282335122f6cb66b34f22eeb5
+                  version: v1.1.0
+                  committed_at: "2026-12-28T17:00:33Z"
+                  committed_by: joshua-temple
                 - sha: b13010a3036ab1e667ae8da2cfc4b07c74664f36
                   version: v1.0.1
                   committed_at: "2026-12-28T16:56:06Z"
