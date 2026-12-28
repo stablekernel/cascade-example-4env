@@ -103,10 +103,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -1550,10 +1564,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -2008,10 +2036,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -2543,10 +2585,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -2948,10 +3004,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -3377,10 +3447,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
@@ -3863,10 +3947,24 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.CASCADE_STATE_TOKEN }}
 
+      - name: Resolve CLI pin
+        id: cli-pin
+        # A scheduled run has no cascade_version input; install the CLI the
+        # manifest pins (#756) instead of a hardcoded fallback.
+        run: |
+          set -euo pipefail
+          pin="$(sed -nE 's/^[[:space:]]*cli_version:[[:space:]]*["'"'"']?([^"'"'"'[:space:]#]+).*/\1/p' .github/manifest.yaml | head -n1)"
+          if [ -z "$pin" ]; then
+            echo "::error::no cli_version in .github/manifest.yaml"
+            exit 1
+          fi
+          echo "version=$pin" >> "$GITHUB_OUTPUT"
+          echo "manifest pins cascade CLI $pin"
+
       - name: Setup CLI
         uses: stablekernel/cascade/.github/actions/setup-cli@v1.3.0
         with:
-          version: ${{ inputs.cascade_version || 'v0.8.0' }}
+          version: ${{ inputs.cascade_version || steps.cli-pin.outputs.version }}
 
       - name: Configure git identity
         run: |
