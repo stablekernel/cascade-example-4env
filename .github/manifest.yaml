@@ -74,11 +74,26 @@ ci:
                     sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
                     deployed_at: "2026-12-29T09:21:27Z"
                     deployed_by: joshua-temple
-        prod: {}
+        prod:
+            sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+            version: v1.0.1
+            committed_at: "2026-12-29T09:39:57Z"
+            committed_by: joshua-temple
+            deploys:
+                app:
+                    sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+                    version: v1.0.1
+                    deployed_at: "2026-12-29T09:39:57Z"
+                    deployed_by: joshua-temple
+        release:
+            sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+            version: v1.0.1
+            committed_at: "2026-12-29T09:39:57Z"
+            committed_by: joshua-temple
         staging:
-            sha: 2301c72650fa2430b0dd978ec22525395a0d9615
-            version: v1.0.0-rc.0.hotfix.2
-            committed_at: "2026-12-29T09:37:15Z"
+            sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+            version: v1.0.1-rc.0
+            committed_at: "2026-12-29T09:39:57Z"
             committed_by: joshua-temple
             builds:
                 app:
@@ -93,24 +108,23 @@ ci:
                     built_by: joshua-temple
             deploys:
                 app:
-                    sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
-                    version: v1.0.0-rc.0
-                    deployed_at: "2026-12-29T09:17:30Z"
+                    sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+                    version: v1.0.1-rc.0
+                    deployed_at: "2026-12-29T09:39:57Z"
                     deployed_by: joshua-temple
-            ref: env/staging
-            base_sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
-            patches:
-                - c30964817fb8f8112081b78da2b9836f3a881fb7
-                - e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
             previous:
+                - sha: 2301c72650fa2430b0dd978ec22525395a0d9615
+                  version: v1.0.0-rc.0.hotfix.2
+                  committed_at: "2026-12-29T09:37:15Z"
+                  committed_by: joshua-temple
                 - sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
                   version: v1.0.0-rc.0
                   committed_at: "2026-12-29T09:17:30Z"
                   committed_by: joshua-temple
         test:
-            sha: 60dde9d81bc0c69e17efddeef179d95ff326c37a
-            version: v1.0.0-rc.0.hotfix.1
-            committed_at: "2026-12-29T09:36:20Z"
+            sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+            version: v1.0.1-rc.0
+            committed_at: "2026-12-29T09:39:57Z"
             committed_by: joshua-temple
             builds:
                 app:
@@ -125,17 +139,21 @@ ci:
                     built_by: joshua-temple
             deploys:
                 app:
-                    sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
-                    version: v1.0.0-rc.0
-                    deployed_at: "2026-12-29T09:15:35Z"
+                    sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+                    version: v1.0.1-rc.0
+                    deployed_at: "2026-12-29T09:39:57Z"
                     deployed_by: joshua-temple
-            ref: env/test
-            base_sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
-            patches:
-                - c30964817fb8f8112081b78da2b9836f3a881fb7
-                - e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
             previous:
+                - sha: 60dde9d81bc0c69e17efddeef179d95ff326c37a
+                  version: v1.0.0-rc.0.hotfix.1
+                  committed_at: "2026-12-29T09:36:20Z"
+                  committed_by: joshua-temple
                 - sha: 7319a9bd158ff21d153b8352eeb74d30ca3e2e02
                   version: v1.0.0-rc.0
                   committed_at: "2026-12-29T09:15:35Z"
                   committed_by: joshua-temple
+    latest_release:
+        version: v1.0.1
+        sha: e90a1f834b7da45bfd06ea70b646b0933bd8b6ac
+        released_on: "2026-12-29T09:39:57Z"
+        released_by: joshua-temple
