@@ -58,21 +58,21 @@ ci:
       actions/setup-go: 4a3601121dd01d1626a1e23e37211e3254c1c06c
   state:
     dev:
-      sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
-      version: v2.0.2-rc.1
-      committed_at: "2026-12-28T18:36:14Z"
+      sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
+      version: v2.0.2-rc.2
+      committed_at: "2026-12-29T07:09:34Z"
       committed_by: joshua-temple
       builds:
         app:
-          sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
-          successful_sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
+          sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
+          successful_sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
         docs:
-          sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
-          successful_sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
+          sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
+          successful_sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
       deploys:
         app:
-          sha: 4e7afc8a3f6022097df52e5b2281b0de8bfd766c
-          deployed_at: "2026-12-28T18:36:14Z"
+          sha: 55405a82c2dfbf6953ae4f317508440f3e58549e
+          deployed_at: "2026-12-29T07:09:34Z"
           deployed_by: joshua-temple
     prod:
       sha: 26c52c0e056b8f3bc5b60a32c3358c865bd77a12
