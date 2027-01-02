@@ -81,9 +81,9 @@ ci:
             committed_by: joshua-temple
             deploys:
                 app:
-                    sha: 8aeab30de884b75c4cd2b791b7fa9c30a366814c
-                    version: v2.0.0
-                    deployed_at: "2027-01-02T09:36:04Z"
+                    sha: 27b28897f1bf85189b58942ae6611b156fe770d2
+                    version: v1.1.0
+                    deployed_at: "2027-01-02T09:38:53Z"
                     deployed_by: joshua-temple
             previous:
                 - sha: 27b28897f1bf85189b58942ae6611b156fe770d2
